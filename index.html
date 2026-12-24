@@ -104,9 +104,7 @@ tr.sel td:first-child span{background:var(--navy);color:#fff}
 <!-- EDIT TEXT HERE. Each block is one Notepad file and is shown exactly as typed. -->
 <script type="text/plain" id="about">I study how learning signals become behaviour: what an update pushes on, what else moves with it, and whether the credit ends up where the learning rule meant it to go.
 
-I am looking for a PhD to follow my MSc, which finishes in 2027.
-
-Double-click statement.txt to start.</script>
+I am looking for a PhD to follow my MSc, which finishes in 2027.</script>
 
 <script type="text/plain" id="statement">HOW DID WE GET HERE?
 
@@ -190,7 +188,22 @@ Simulation: Isaac Lab, Gymnasium, MuJoCo, PyBullet, NumPy, Pandas, Matplotlib/Se
 Tools: Git, Docker, Linux, Weights & Biases, TensorBoard, venv/Mamba
 Methods: experimental design, statistics, reward engineering, gradient analysis, visualisation</script>
 
-<script type="text/plain" id="projects">PERSONALISED AI ASSISTANT
+<script type="text/plain" id="projects">CURRENT PROJECT: VETERINARY TRIAGE SYSTEM
+In progress
+
+A triage system for vets. It aims to make sure pets are properly treated, and that vets do not spend time on minor or easily fixed problems that nurses can handle on their own.
+
+TETRIS BOT
+Deep Q-Network with prioritised experience replay
+
+The environment provides the possible placements and the bot returns the best one.
+
+GYM BOT
+Reinforcement learning with PPO
+
+The human body is modelled as a graph, with muscles as nodes.
+
+PERSONALISED AI ASSISTANT
 
 - Fine-tuned a local LLM on task-specific data to study intent recognition with limited resources.
 - Investigated retrieval filtering to reduce source bias in LLM-augmented search.
@@ -218,8 +231,7 @@ const icon=k=>pack[k]?`<img src="${pack[k]}" alt="">`:'<svg viewBox="0 0 16 16" 
 const file=(name,id,loc,when='')=>({key:id,name,id,loc,when,icon:'text',type:'Text Document'});
 const root='C:\\My Documents';
 const files={
- about:file('about_me.txt','about',root),
- statement:file('statement.txt','statement',root),
+ statement:file('aboutme.txt','statement',root),
  cv:file('cv.txt','cv',root),
  projects:file('projects.txt','projects',root),
  current:file('current_work.txt','current',root+'\\Library'),
@@ -234,7 +246,7 @@ const items={};
 for(const k in files)items[k]={title:files[k].name+' - Notepad',label:files[k].name,icon:'text',make:w=>notepad(w,files[k].id)};
 items.notepad={title:'Untitled - Notepad',label:'Notepad',icon:'text',make:w=>notepad(w)};
 items.computer={title:'System Properties',label:'My Computer',icon:'computer',make:properties};
-items.network={title:'Network Neighborhood',label:'Network Neighborhood',icon:'network',make:contact};
+items.network={title:'Contact me',label:'Contact me',icon:'network',make:contact};
 items.library={title:'Library',label:'Library',icon:'folder',make:w=>folder(w,'library')};
 items.bin={title:'Recycle Bin',label:'Recycle Bin',icon:'binfull',make:w=>folder(w,'bin')};
 items.dos={title:'MS-DOS Prompt',label:'MS-DOS Prompt',icon:'dos',make:dos};
@@ -377,7 +389,7 @@ function properties({box,k}){
  box.append(body);box.style.width='400px';
 }
 function contact({box,k}){
- menubar(box,[['File',[['Close',()=>close(k)]]],['Help',[['About Rhian95',about('Network Neighborhood')]]]]);
+ menubar(box,[['File',[['Close',()=>close(k)]]],['Help',[['About Rhian95',about('Contact me')]]]]);
  const body=el('div','body sunk client pane');
  body.innerHTML='<p>Email: <a href="mailto:rhiankansara20@gmail.com">rhiankansara20@gmail.com</a></p><p>GitHub: <a href="https://github.com/RadiantVirtue">github.com/RadiantVirtue</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/rhian-kansara/">linkedin.com/in/rhian-kansara</a></p>';
  box.append(body);box.style.width='360px';
@@ -448,8 +460,8 @@ $('#start').onclick=()=>{
  closeMenus();
  fill(m,[
   ['Programs',null,'folder',[go('notepad'),go('dos'),go('media')]],
-  ['Documents',null,'text',['about','statement','cv','projects','current','nature','dissertation'].map(go)],
-  ['Contact',()=>open('network'),'network'],
+  ['Documents',null,'text',['statement','cv','projects','current','nature','dissertation'].map(go)],
+  ['Contact me',()=>open('network'),'network'],
   ['Plain text view',()=>$('#plain').style.display='block','text'],
   null,
   ['Shut Down...',()=>dialog('Shut Down','Are you sure you want to shut down the computer?',[['Yes',()=>{play('tada');$('#off').style.display='flex'}],['No']],'computer'),'computer']
