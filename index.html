@@ -264,7 +264,10 @@ items.dos={title:'MS-DOS Prompt',label:'MS-DOS Prompt',icon:'dos',make:dos};
 
 /* Sounds: clips from myinstants.com in sounds/, on until switched off (enabled at the end, so the first window opens quietly) */
 let sound=false,playing,chime;
-function clip(name){const a=new Audio('sounds/'+name+'.mp3');a.volume=.5;return a}
+/* The chime is much bigger than the other interface sounds, so fetch it on page load rather than on the first tap */
+let startupSrc='sounds/startup.mp3';
+fetch(startupSrc).then(r=>r.ok?r.blob():Promise.reject()).then(b=>startupSrc=URL.createObjectURL(b)).catch(()=>{});
+function clip(name){const a=new Audio(name==='startup'?startupSrc:'sounds/'+name+'.mp3');a.volume=.5;return a}
 function stop(){if(playing)playing.pause();playing=null}
 function play(name,force){if(!sound&&!force)return;stop();playing=clip(name);playing.play().catch(()=>{})}
 const snd=$('#sound');snd.innerHTML=icon('mute');
